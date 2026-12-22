@@ -2,13 +2,13 @@
 
 A customer sends an enquiry, and the system gives it to exactly three service providers straight away, following fixed rules, a monthly quota and a fair rotation. Built for the Book My Packers full stack assignment.
 
-**Live demo:** being deployed, the link will be here shortly.
+**Live demo:** https://prowider-lead-distribution-six.vercel.app
 
 | Page | What it is for |
 | --- | --- |
-| `/request-service` | Customer enquiry form, no login |
-| `/dashboard` | All eight providers, updates by itself |
-| `/test-tools` | Testing panel. The password is in my submission, not in this repo |
+| [`/request-service`](https://prowider-lead-distribution-six.vercel.app/request-service) | Customer enquiry form, no login |
+| [`/dashboard`](https://prowider-lead-distribution-six.vercel.app/dashboard) | All eight providers, updates by itself |
+| [`/test-tools`](https://prowider-lead-distribution-six.vercel.app/test-tools) | Testing panel. The password is in my submission, not in this repo |
 
 **Built with:** Next.js 16 (React, TypeScript, API routes), PostgreSQL, plain SQL through `pg`, Zod for input checks, Vitest. There is no ORM, because the locking and constraints are the important part here and plain SQL keeps them easy to see.
 
@@ -74,7 +74,7 @@ Saving the enquiry, choosing providers, using up quota, creating the assignments
 
 ## Payment webhook
 
-`POST /api/subscribe` only creates a pending payment. Nothing the browser does can activate a subscription. That happens only in the webhook, after these checks:
+`POST /api/subscribe` only creates a pending payment. A visitor's browser cannot activate a subscription. That happens only in the webhook, after these checks:
 
 - **Signature:** the header is `x-webhook-signature: t=<unix time>,v1=<hex>`, where the hex is an HMAC-SHA256 of `<t>.<raw body>` using the shared secret. It is compared in constant time, and anything older than 5 minutes is refused, so a recorded request cannot be replayed later.
 - **Amount:** the amount and currency must match the payment we created.
