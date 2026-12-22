@@ -2,19 +2,19 @@
 
 A customer sends an enquiry, and the system gives it to exactly three service providers straight away, following fixed rules, a monthly quota and a fair rotation. Built for the Book My Packers full stack assignment.
 
-**Live demo:** LIVE_URL
+**Live demo:** being deployed, the link will be here shortly.
 
 | Page | What it is for |
 | --- | --- |
-| [`/request-service`](LIVE_URL/request-service) | Customer enquiry form, no login |
-| [`/dashboard`](LIVE_URL/dashboard) | All eight providers, updates by itself |
-| [`/test-tools`](LIVE_URL/test-tools) | Testing panel. The password is in my submission, not in this repo |
+| `/request-service` | Customer enquiry form, no login |
+| `/dashboard` | All eight providers, updates by itself |
+| `/test-tools` | Testing panel. The password is in my submission, not in this repo |
 
 **Built with:** Next.js 16 (React, TypeScript, API routes), PostgreSQL, plain SQL through `pg`, Zod for input checks, Vitest. There is no ORM, because the locking and constraints are the important part here and plain SQL keeps them easy to see.
 
 ## Run it locally
 
-You need Node.js 20.9 or newer and Docker (or any PostgreSQL 14+).
+You need Node.js 22.12 or newer and Docker (or any PostgreSQL 14+).
 
 ```bash
 docker run -d --name prowider-pg -e POSTGRES_PASSWORD=local -e POSTGRES_DB=prowider -p 127.0.0.1:55432:5432 postgres:17-alpine
@@ -41,7 +41,7 @@ node scripts/check-live.mjs http://localhost:3000
 Hosted on Vercel with a Neon PostgreSQL database.
 
 1. Import the GitHub repo in Vercel.
-2. Add a Neon database from the project's Storage tab. That sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED`.
+2. Add a Neon database from the project's Storage tab, in the Singapore region. That sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED`. `vercel.json` runs the app in Singapore too: saving one lead takes several queries, so the app and database should be close together.
 3. Add `WEBHOOK_SECRET` and `TEST_TOOLS_PASSWORD` as environment variables.
 4. Deploy. `npm run build` runs `scripts/setup-db.mjs` first, which creates anything missing and never overwrites existing data.
 
